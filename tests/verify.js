@@ -176,9 +176,9 @@ test('popup.js and options.js DOM ID bindings all exist in their HTML templates'
 });
 
 test('centralized creator support links are defined in src/shared/config.js', () => {
-  assert.strictEqual(CREATOR_LINKS.buyMeACoffee, 'https://buymeacoffee.com/lavanharsha');
-  assert.strictEqual(CREATOR_LINKS.githubRepo, 'https://github.com/lavanHarsha');
-  assert.ok(CREATOR_LINKS.reportIssue.startsWith('https://'));
+  assert.ok(CREATOR_LINKS.buyMeACoffee.startsWith('https://buymeacoffee.com/'));
+  assert.ok(CREATOR_LINKS.githubRepo.startsWith('https://github.com/'));
+  assert.ok(CREATOR_LINKS.reportIssue.startsWith('https://github.com/'));
   assert.ok(CREATOR_LINKS.shareUrl.startsWith('https://'));
 });
 

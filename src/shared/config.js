@@ -8,10 +8,10 @@
 export const EXTENSION_VERSION = '2.0.0';
 
 export const CREATOR_LINKS = Object.freeze({
-  buyMeACoffee: 'https://buymeacoffee.com/lavanharsha',
-  githubRepo: 'https://github.com/lavanHarsha',
-  reportIssue: 'https://github.com/lavanHarsha/issues',
-  shareUrl: 'https://github.com/lavanHarsha',
+  buyMeACoffee: 'https://buymeacoffee.com/focustube',
+  githubRepo: 'https://github.com/focustube/focustube',
+  reportIssue: 'https://github.com/focustube/focustube/issues',
+  shareUrl: 'https://github.com/focustube/focustube',
 });
 
 export const FRICTION_DURATION_MS = 15000;

@@ -55,5 +55,5 @@ If FocusTube's privacy practices ever change in a future release, this Privacy P
 ## 6. Contact
 
 For privacy questions or security reports, please open an issue on the public GitHub repository:  
-https://github.com/lavanHarsha/issues
+https://github.com/focustube/focustube/issues
 
