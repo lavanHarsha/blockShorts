@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "FocusTube — YouTube Shorts & Distraction Blocker",
+  "short_name": "FocusTube",
+  "version": "2.0.0",
+  "description": "Zero-dependency, privacy-first YouTube Shorts & distraction blocker with three-layer neutralization, scheduled focus windows, channel whitelisting, and 7-day telemetry.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "options_page": "src/options/options.html",
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "shorts_redirect_ruleset",
+        "enabled": true,
+        "path": "rules/shorts_redirect.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "src/background/service_worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "css": [
+        "src/content/early_hide.css"
+      ],
+      "js": [
+        "src/shared/core.js",
+        "src/content/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "FocusTube",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon-16.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  }
+}

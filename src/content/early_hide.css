@@ -1,0 +1,96 @@
+/* ==========================================================================
+ * FocusTube v2.0 — Layer 1: Instant CSS Suppression (injected at document_start)
+ *
+ * Rules are dynamically toggled via data-* attributes on <html> set by
+ * src/content/content.js, enabling instant zero-reload updates.
+ * When a creator is on the Channel Whitelist with bypass mode enabled,
+ * html[data-ft-whitelisted="true"] suspends Shorts hiding on that creator's
+ * channel and Shorts player surfaces.
+ * ========================================================================== */
+
+/* --------------------------------------------------------------------------
+ * 1. Block YouTube Shorts UI Surfaces
+ * -------------------------------------------------------------------------- */
+
+/* Left Navigation Sidebar (Expanded & Mini Guide) + Mobile Pivot Bar */
+html[data-ft-block-shorts="true"] ytd-guide-entry-renderer:has(> a[href="/shorts"]),
+html[data-ft-block-shorts="true"] ytd-guide-entry-renderer:has(> a[href^="/shorts"]),
+html[data-ft-block-shorts="true"] ytd-guide-entry-renderer:has(> a[title="Shorts"]),
+html[data-ft-block-shorts="true"] ytd-mini-guide-entry-renderer:has(> a[href="/shorts"]),
+html[data-ft-block-shorts="true"] ytd-mini-guide-entry-renderer:has(> a[href^="/shorts"]),
+html[data-ft-block-shorts="true"] ytd-mini-guide-entry-renderer:has(> a[title="Shorts"]),
+html[data-ft-block-shorts="true"] ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html[data-ft-block-shorts="true"] ytm-pivot-bar-item-renderer:has(.pivot-shorts),
+
+/* Homepage & Subscriptions Shorts Shelves + Lockup Cards */
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-reel-shelf-renderer,
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytm-reel-shelf-renderer,
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-rich-shelf-renderer[is-shorts],
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-rich-section-renderer:has(ytd-reel-shelf-renderer),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model-v2),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-rich-section-renderer:has(a[href^="/shorts/"]),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) grid-shelf-view-model:has(a[href^="/shorts/"]),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model-v2),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytm-shorts-lockup-view-model,
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytm-shorts-lockup-view-model-v2,
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-reel-item-renderer,
+
+/* Search Result Shorts Shelves & Individual Cards Containing /shorts/ Links */
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-video-renderer:has(a[href*="/shorts/"]),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-grid-video-renderer:has(a[href*="/shorts/"]),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-compact-video-renderer:has(a[href*="/shorts/"]),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-playlist-video-renderer:has(a[href*="/shorts/"]),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-shelf-renderer:has(a[href*="/shorts/"]),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-item-section-renderer:has(> #contents > ytd-reel-shelf-renderer:only-child),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-item-section-renderer:has(> #contents > grid-shelf-view-model:only-child a[href*="/shorts/"]),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytm-video-with-context-renderer:has(a[href*="/shorts/"]),
+
+/* Channel Page "Shorts" Tab */
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) yt-tab-shape[tab-title="Shorts"],
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-tabbed-page-header yt-tab-shape[tab-title="Shorts"],
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) tp-yt-paper-tab:has(.tab-title[title="Shorts"]),
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytm-tab-renderer[tab-title="Shorts"],
+
+/* Watch-Page Secondary Column Shorts Carousels */
+html[data-ft-block-shorts="true"] #secondary ytd-reel-shelf-renderer,
+html[data-ft-block-shorts="true"] #related ytd-reel-shelf-renderer,
+html[data-ft-block-shorts="true"] #secondary ytd-rich-shelf-renderer[is-shorts],
+html[data-ft-block-shorts="true"] #secondary grid-shelf-view-model:has(a[href*="/shorts/"]),
+html[data-ft-block-shorts="true"] #secondary ytd-compact-video-renderer:has(a[href*="/shorts/"]),
+html[data-ft-block-shorts="true"] #secondary ytm-shorts-lockup-view-model,
+html[data-ft-block-shorts="true"] #secondary ytm-shorts-lockup-view-model-v2,
+
+/* Suppress vertical Shorts player container during SPA transition before redirect */
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-shorts,
+html[data-ft-block-shorts="true"]:not([data-ft-whitelisted="true"]) ytd-page-manager ytd-shorts {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Hide Sidebar & End-Screen Recommendations (Watch Pages)
+ * -------------------------------------------------------------------------- */
+
+/* Secondary Column Related Videos (preserves active Playlist & Live Chat panels) */
+html[data-ft-hide-recs="true"] ytd-watch-flexy #secondary #related,
+html[data-ft-hide-recs="true"] ytd-watch-flexy #secondary-inner #related,
+html[data-ft-hide-recs="true"] ytd-watch-next-secondary-results-renderer,
+html[data-ft-hide-recs="true"] ytd-watch-flexy #secondary:not(:has(ytd-playlist-panel-renderer:not([hidden]))):not(:has(ytd-live-chat-frame:not([hidden]))),
+html[data-ft-hide-recs="true"] ytm-item-section-renderer[section-identifier="related-items"],
+
+/* End-Screen Cards, Overlays, and Videowall Stills */
+html[data-ft-hide-recs="true"] .ytp-ce-element,
+html[data-ft-hide-recs="true"] .ytp-ce-covering-overlay,
+html[data-ft-hide-recs="true"] .ytp-ce-element-shadow,
+html[data-ft-hide-recs="true"] .ytp-endscreen-content,
+html[data-ft-hide-recs="true"] .ytp-videowall-still,
+html[data-ft-hide-recs="true"] .html5-endscreen,
+html[data-ft-hide-recs="true"] .ytp-autonav-endscreen-countdown-overlay,
+html[data-ft-hide-recs="true"] .ytp-suggestion-set,
+html[data-ft-hide-recs="true"] .ytp-modern-videowall-still,
+html[data-ft-hide-recs="true"] .ytp-fullscreen-grid {
+  display: none !important;
+}

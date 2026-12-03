@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusTube</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="popup">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 128 128" width="20" height="20" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="120" height="120" rx="28" fill="currentColor" class="mark-tile" />
+          <rect x="26" y="34" width="76" height="60" rx="14" stroke="currentColor" stroke-width="7.5" class="mark-frame" />
+          <path d="M56 52L76 64L56 76V52Z" fill="currentColor" class="mark-play" />
+          <circle cx="94" cy="34" r="10" fill="#10B981" class="mark-dot" />
+        </svg>
+        <span class="wordmark">FocusTube</span>
+      </div>
+      <div id="statusPill" class="status-pill is-active" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">Active</span>
+      </div>
+    </header>
+
+    <!-- Active Scheduled Focus Window Banner (visible only during active schedule) -->
+    <div id="scheduleBanner" class="schedule-banner" hidden>
+      <span class="schedule-dot" aria-hidden="true"></span>
+      <span id="scheduleBannerText" class="schedule-banner-text">Focus window active</span>
+    </div>
+
+    <!-- Hero Stat Strip + Compact 7-Day Activity Chart -->
+    <section class="telemetry-card" aria-label="Focus telemetry and 7-day history">
+      <div class="stat-strip">
+        <div class="stat-cell">
+          <span class="stat-label">Shorts Intercepted</span>
+          <span id="statIntercepted" class="stat-value">0</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">Est. Time Saved</span>
+          <span id="statTimeSaved" class="stat-value">0m</span>
+        </div>
+      </div>
+
+      <div class="chart-section">
+        <div class="chart-header">
+          <span id="chartCaption" class="chart-label">7-day activity</span>
+          <span id="streakBadge" class="streak-badge">1-day streak</span>
+        </div>
+        <div id="popupChartHost" class="chart-host" aria-label="7-day intercepted Shorts chart"></div>
+      </div>
+    </section>
+
+    <!-- Controls Card -->
+    <section class="controls-card" aria-label="Focus controls">
+      <div class="control-group">
+        <div class="control-row">
+          <label class="control-copy" for="toggleBlockShorts">
+            <span class="control-title">Block YouTube Shorts</span>
+            <span class="control-desc">Hide Shorts shelves, tabs, and routes</span>
+          </label>
+          <label class="switch">
+            <input id="toggleBlockShorts" type="checkbox" role="switch" aria-checked="true" />
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <!-- Inline Anti-Impulse Friction Countdown -->
+        <div id="frictionPanel" class="friction-panel" hidden aria-live="polite">
+          <div class="friction-header">
+            <span class="friction-title">Friction lock active</span>
+            <span id="frictionCountdown" class="friction-timer">15s</span>
+          </div>
+          <p id="frictionCopy" class="friction-desc">
+            Pause briefly before disabling Shorts protection.
+          </p>
+          <div class="friction-bar-track" aria-hidden="true">
+            <div id="frictionBarFill" class="friction-bar-fill"></div>
+          </div>
+          <div class="friction-actions">
+            <button id="btnFrictionCancel" type="button" class="btn btn-secondary">
+              Keep Active
+            </button>
+            <button id="btnFrictionConfirm" type="button" class="btn btn-danger" disabled>
+              Wait 15s
+            </button>
+          </div>
+        </div>
+
+        <!-- Nested Shorts Action Mode Selector -->
+        <div id="modeSection" class="mode-section">
+          <div class="mode-header">
+            <span class="mode-label">When opening a Short</span>
+            <span id="modeOverrideTag" class="override-tag" hidden>Schedule override</span>
+          </div>
+          <div class="segmented" role="radiogroup" aria-label="Shorts handling mode">
+            <button
+              id="modeWatch"
+              type="button"
+              class="segmented-btn is-selected"
+              role="radio"
+              aria-checked="true"
+              data-mode="watch"
+            >
+              Standard Player
+            </button>
+            <button
+              id="modeRedirect"
+              type="button"
+              class="segmented-btn"
+              role="radio"
+              aria-checked="false"
+              data-mode="redirect"
+            >
+              Hard Redirect
+            </button>
+          </div>
+          <p id="modeHint" class="mode-hint">
+            Rewrites /shorts/ links to the horizontal /watch player.
+          </p>
+        </div>
+      </div>
+
+      <div class="divider" role="separator"></div>
+
+      <div class="control-row">
+        <label class="control-copy" for="toggleSubsFirst">
+          <span class="control-title">Subscriptions-First Home</span>
+          <span class="control-desc">Redirect youtube.com/ to Subscriptions</span>
+        </label>
+        <label class="switch">
+          <input id="toggleSubsFirst" type="checkbox" role="switch" aria-checked="false" />
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="divider" role="separator"></div>
+
+      <div class="control-row">
+        <label class="control-copy" for="toggleHideRecs">
+          <span class="control-title">Hide Recommendations</span>
+          <span class="control-desc">Hide watch sidebar and end-screen cards</span>
+        </label>
+        <label class="switch">
+          <input id="toggleHideRecs" type="checkbox" role="switch" aria-checked="false" />
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="divider" role="separator"></div>
+
+      <div class="control-row">
+        <label class="control-copy" for="toggleStrictFriction">
+          <span class="control-title">Strict Friction Mode</span>
+          <span class="control-desc">15s cooldown before disabling blocker</span>
+        </label>
+        <label class="switch">
+          <input id="toggleStrictFriction" type="checkbox" role="switch" aria-checked="true" />
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Inline Creator Support Drawer -->
+    <section id="supportDrawer" class="support-drawer" hidden aria-label="Support FocusTube">
+      <div class="support-drawer-header">
+        <span class="support-drawer-title">Support FocusTube</span>
+        <button id="btnCloseSupport" type="button" class="icon-close-btn" aria-label="Close support drawer">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8" />
+          </svg>
+        </button>
+      </div>
+      <p class="support-note">
+        FocusTube is 100% free, zero-tracking, and open-source. If it helps protect your attention, consider supporting ongoing development.
+      </p>
+      <a id="linkBuyCoffee" class="btn-coffee" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+          <line x1="6" y1="2" x2="6" y2="4" />
+          <line x1="10" y1="2" x2="10" y2="4" />
+          <line x1="14" y1="2" x2="14" y2="4" />
+        </svg>
+        <span>Buy Me a Coffee</span>
+      </a>
+      <div class="support-links-row">
+        <a id="linkGitHub" class="support-sublink" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a id="linkReportIssue" class="support-sublink" href="#" target="_blank" rel="noopener noreferrer">Report Issue</a>
+        <button id="btnCopyShare" type="button" class="support-sublink">Copy Share Link</button>
+      </div>
+    </section>
+
+    <!-- Non-Intrusive Footer Bar -->
+    <footer class="footer-bar">
+      <button id="btnToggleSupport" type="button" class="footer-btn" aria-expanded="false" aria-controls="supportDrawer">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+          <line x1="6" y1="2" x2="6" y2="4" />
+          <line x1="10" y1="2" x2="10" y2="4" />
+          <line x1="14" y1="2" x2="14" y2="4" />
+        </svg>
+        <span>Support FocusTube</span>
+      </button>
+      <button id="btnOpenOptions" type="button" class="footer-btn footer-btn-options">
+        <span>Options</span>
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 3.5L10.5 8 6 12.5" />
+        </svg>
+      </button>
+    </footer>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

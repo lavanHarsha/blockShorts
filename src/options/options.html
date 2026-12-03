@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusTube — Options & Insights</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <svg class="brand-mark" viewBox="0 0 128 128" width="28" height="28" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="120" height="120" rx="28" fill="currentColor" class="mark-tile" />
+          <rect x="26" y="34" width="76" height="60" rx="14" stroke="currentColor" stroke-width="7.5" class="mark-frame" />
+          <path d="M56 52L76 64L56 76V52Z" fill="currentColor" class="mark-play" />
+          <circle cx="94" cy="34" r="10" fill="#10B981" />
+        </svg>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1 class="brand-title">FocusTube</h1>
+            <span id="versionPill" class="version-pill">v2.0</span>
+          </div>
+          <p class="brand-subtitle">YouTube Shorts & Distraction Blocker · Local Settings & Focus Insights</p>
+        </div>
+      </div>
+
+      <div class="topbar-badges">
+        <div id="streakPill" class="meta-pill">
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span id="streakPillText">1-day streak</span>
+        </div>
+        <div id="statusPill" class="status-pill is-active" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="statusText">Active</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Two-Column Dashboard Grid -->
+    <main class="dashboard-grid">
+      <!-- Left Column: Protection Rules -->
+      <div class="column">
+        <!-- Core Focus Controls -->
+        <section class="card" aria-labelledby="headingCore">
+          <div class="card-header">
+            <div>
+              <h2 id="headingCore" class="card-title">Core Focus Controls</h2>
+              <p class="card-desc">Changes sync immediately across all open YouTube tabs.</p>
+            </div>
+          </div>
+
+          <div class="card-body list-body">
+            <div class="control-row">
+              <label class="control-copy" for="toggleBlockShorts">
+                <span class="control-title">Block YouTube Shorts</span>
+                <span class="control-desc">Hide Shorts shelves, tabs, and intercept all /shorts/ routes</span>
+              </label>
+              <label class="switch">
+                <input id="toggleBlockShorts" type="checkbox" role="switch" />
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <!-- Inline Friction Lock for disabling Block Shorts -->
+            <div id="blockFrictionPanel" class="friction-panel" hidden aria-live="polite">
+              <div class="friction-header">
+                <span class="friction-title">Anti-impulse friction lock</span>
+                <span id="blockFrictionTimer" class="friction-timer">15s</span>
+              </div>
+              <p id="blockFrictionCopy" class="friction-desc">
+                Pause briefly before disabling Shorts protection.
+              </p>
+              <div class="friction-bar-track" aria-hidden="true">
+                <div id="blockFrictionBar" class="friction-bar-fill"></div>
+              </div>
+              <div class="friction-actions">
+                <button id="btnBlockFrictionCancel" type="button" class="btn btn-secondary">Keep Active</button>
+                <button id="btnBlockFrictionConfirm" type="button" class="btn btn-danger" disabled>Wait 15s</button>
+              </div>
+            </div>
+
+            <div id="modeSection" class="nested-row">
+              <div class="nested-header">
+                <span class="field-label">Default Shorts Handling Mode</span>
+                <span id="scheduleOverridePill" class="inline-indigo-tag" hidden>Overridden by active Focus Window</span>
+              </div>
+              <div class="segmented" role="radiogroup" aria-label="Default Shorts handling mode">
+                <button id="modeWatch" type="button" class="segmented-btn is-selected" role="radio" aria-checked="true">
+                  Convert to Standard Player
+                </button>
+                <button id="modeRedirect" type="button" class="segmented-btn" role="radio" aria-checked="false">
+                  Hard Redirect
+                </button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="control-row">
+              <label class="control-copy" for="toggleSubsFirst">
+                <span class="control-title">Subscriptions-First Homepage</span>
+                <span class="control-desc">Redirect exact youtube.com/ root visits to /feed/subscriptions</span>
+              </label>
+              <label class="switch">
+                <input id="toggleSubsFirst" type="checkbox" role="switch" />
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="control-row">
+              <label class="control-copy" for="toggleHideRecs">
+                <span class="control-title">Hide Sidebar & End-Screen Recommendations</span>
+                <span class="control-desc">Remove watch-page related videos and end-screen cards</span>
+              </label>
+              <label class="switch">
+                <input id="toggleHideRecs" type="checkbox" role="switch" />
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="control-row">
+              <label class="control-copy" for="toggleStrictFriction">
+                <span class="control-title">Strict Friction Mode</span>
+                <span class="control-desc">Require a 15-second cooldown before disabling Shorts blocking or resetting stats</span>
+              </label>
+              <label class="switch">
+                <input id="toggleStrictFriction" type="checkbox" role="switch" />
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Scheduled Focus Windows -->
+        <section class="card" aria-labelledby="headingSchedules">
+          <div class="card-header">
+            <div>
+              <h2 id="headingSchedules" class="card-title">Scheduled Focus Windows</h2>
+              <p class="card-desc">Automatically override Shorts mode with Hard Redirect during set hours.</p>
+            </div>
+            <button id="btnAddWindow" type="button" class="btn btn-secondary btn-sm">+ Add Window</button>
+          </div>
+
+          <div id="scheduleList" class="card-body stack-body"></div>
+        </section>
+
+        <!-- Channel Whitelist -->
+        <section class="card" aria-labelledby="headingWhitelist">
+          <div class="card-header">
+            <div>
+              <h2 id="headingWhitelist" class="card-title">Channel Whitelist</h2>
+              <p class="card-desc">Allow trusted creators via @handle or YouTube channel URL.</p>
+            </div>
+          </div>
+
+          <div class="card-body stack-body">
+            <div class="whitelist-mode-row">
+              <span class="field-label">Action for whitelisted creators</span>
+              <div class="segmented segmented-compact" role="radiogroup" aria-label="Whitelist action mode">
+                <button id="wlModeWatch" type="button" class="segmented-btn is-selected" role="radio" aria-checked="true">
+                  Convert to Watch
+                </button>
+                <button id="wlModeBypass" type="button" class="segmented-btn" role="radio" aria-checked="false">
+                  Allow Shorts
+                </button>
+              </div>
+            </div>
+
+            <form id="whitelistForm" class="whitelist-form" novalidate>
+              <input
+                id="whitelistInput"
+                type="text"
+                class="text-input"
+                placeholder="@JeffNippard, @Fireship, or https://youtube.com/@handle"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="YouTube channel handle or URL"
+              />
+              <button type="submit" class="btn btn-primary">Add Channel</button>
+            </form>
+            <p id="whitelistFeedback" class="feedback-text" hidden role="status"></p>
+
+            <div id="whitelistChips" class="chip-list" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Telemetry, Backup & Creator Support -->
+      <div class="column">
+        <!-- 7-Day Focus History & Streak -->
+        <section class="card" aria-labelledby="headingHistory">
+          <div class="card-header">
+            <div>
+              <h2 id="headingHistory" class="card-title">7-Day Focus History</h2>
+              <p class="card-desc">Rolling daily Shorts intercepts and estimated time reclaimed.</p>
+            </div>
+          </div>
+
+          <div class="card-body stack-body">
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <span class="metric-label">7-Day Intercepts</span>
+                <span id="metric7dBlocked" class="metric-value">0</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">7-Day Time Saved</span>
+                <span id="metric7dSaved" class="metric-value">0m</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">All-Time Intercepts</span>
+                <span id="metricAllIntercepted" class="metric-value">0</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">UI Elements Hidden</span>
+                <span id="metricUiHidden" class="metric-value">0</span>
+              </div>
+            </div>
+
+            <div class="expanded-chart-wrap">
+              <div id="optionsChartHost" class="expanded-chart-host" aria-label="Expanded 7-day focus activity chart"></div>
+              <div id="chartTooltip" class="chart-tooltip" hidden role="tooltip"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Data Management & Backup -->
+        <section class="card" aria-labelledby="headingData">
+          <div class="card-header">
+            <div>
+              <h2 id="headingData" class="card-title">Data Management & Backup</h2>
+              <p class="card-desc">100% local storage. Export or restore your rules and history anytime.</p>
+            </div>
+          </div>
+
+          <div class="card-body stack-body">
+            <div class="action-grid">
+              <button id="btnExportJson" type="button" class="btn btn-secondary">
+                Export Settings & Stats (JSON)
+              </button>
+              <button id="btnImportJson" type="button" class="btn btn-secondary">
+                Import Backup (JSON)
+              </button>
+              <input id="fileImportInput" type="file" accept=".json,application/json" hidden />
+            </div>
+
+            <p id="backupFeedback" class="feedback-text" hidden role="status"></p>
+
+            <div class="divider-inline"></div>
+
+            <div class="danger-zone">
+              <div class="danger-copy">
+                <span class="control-title">Reset Telemetry</span>
+                <span class="control-desc">Clear all counters, 7-day history, and reset Focus Streak.</span>
+              </div>
+              <button id="btnResetTelemetry" type="button" class="btn btn-danger">Reset Telemetry</button>
+            </div>
+
+            <!-- Inline 15s Friction Lock for Reset Telemetry -->
+            <div id="resetFrictionPanel" class="friction-panel" hidden aria-live="polite">
+              <div class="friction-header">
+                <span class="friction-title">Friction lock active</span>
+                <span id="resetFrictionTimer" class="friction-timer">15s</span>
+              </div>
+              <p id="resetFrictionCopy" class="friction-desc">
+                Pause briefly before clearing your focus history and streak.
+              </p>
+              <div class="friction-bar-track" aria-hidden="true">
+                <div id="resetFrictionBar" class="friction-bar-fill"></div>
+              </div>
+              <div class="friction-actions">
+                <button id="btnResetFrictionCancel" type="button" class="btn btn-secondary">Cancel</button>
+                <button id="btnResetFrictionConfirm" type="button" class="btn btn-danger" disabled>Wait 15s</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Support & Open Source Card -->
+        <section class="card" aria-labelledby="headingSupport">
+          <div class="card-header">
+            <div>
+              <h2 id="headingSupport" class="card-title">Support & Open Source</h2>
+              <p class="card-desc">Independent, community-supported software.</p>
+            </div>
+          </div>
+
+          <div class="card-body stack-body">
+            <p class="support-note">
+              FocusTube is 100% free, zero-tracking, and open-source. If it helps you reclaim focus on YouTube, consider supporting continued development.
+            </p>
+
+            <a id="optLinkBuyCoffee" class="btn-coffee" href="#" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                <line x1="6" y1="2" x2="6" y2="4" />
+                <line x1="10" y1="2" x2="10" y2="4" />
+                <line x1="14" y1="2" x2="14" y2="4" />
+              </svg>
+              <span>Buy Me a Coffee</span>
+            </a>
+
+            <div class="support-links-grid">
+              <a id="optLinkGitHub" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">
+                GitHub Repository
+              </a>
+              <a id="optLinkReportIssue" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">
+                Report an Issue
+              </a>
+              <button id="optBtnCopyShare" type="button" class="btn btn-secondary btn-sm">
+                Copy Share Link
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
